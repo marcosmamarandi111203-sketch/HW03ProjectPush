@@ -14,28 +14,24 @@ import java.util.Map;
 import org.bson.Document;
 
 /**
- * CONTROLADOR: aquí se USA la conexión (CRUD completo).
  *
  * @author Marcos Mamarandi, @ESPE
  */
 public class CustomerController {
-
     private final MongoCollection<Document> collection;
 
     public CustomerController() {
         this.collection = MongoConnection.getCollection("Customer");
     }
 
-    // CREATE
     public boolean create(Customer customer) {
         if (findById(customer.getId()) != null) {
-            return false; // ya existe ese id
+            return false;
         }
         collection.insertOne(customer.toDocument());
         return true;
     }
 
-    // READ: todos
     public List<Customer> findAll() {
         List<Customer> customers = new ArrayList<>();
         for (Document doc : collection.find()) {
@@ -44,13 +40,11 @@ public class CustomerController {
         return customers;
     }
 
-    // READ: uno por id
     public Customer findById(int id) {
         Document doc = collection.find(Filters.eq("id", id)).first();
         return doc == null ? null : Customer.fromDocument(doc);
     }
 
-    // UPDATE
     public boolean update(int id, Customer newData) {
         Document changes = new Document("name", newData.getName())
                 .append("age", newData.getAge())
@@ -59,13 +53,11 @@ public class CustomerController {
         return result.getMatchedCount() > 0;
     }
 
-    // DELETE
     public boolean delete(int id) {
         DeleteResult result = collection.deleteOne(Filters.eq("id", id));
         return result.getDeletedCount() > 0;
     }
 
-    // Estadísticas (como en el taller ws28)
     public Map<String, Object> getStats() {
         List<Customer> customers = findAll();
         Map<String, Object> stats = new LinkedHashMap<>();

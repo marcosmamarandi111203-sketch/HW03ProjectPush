@@ -3,12 +3,10 @@ package ec.edu.espe.customerapp.model;
 import org.bson.Document;
 
 /**
- * MODELO: la clase Customer del diagrama UML pasada a código.
  *
  * @author Marcos Mamarandi, @ESPE
  */
 public class Customer {
-
     private int id;
     private String name;
     private int age;
@@ -21,7 +19,6 @@ public class Customer {
         this.moneySpent = moneySpent;
     }
 
-    // Objeto Java -> documento de MongoDB
     public Document toDocument() {
         return new Document("id", id)
                 .append("name", name)
@@ -29,7 +26,6 @@ public class Customer {
                 .append("moneySpent", moneySpent);
     }
 
-    // Documento de MongoDB -> objeto Java
     public static Customer fromDocument(Document doc) {
         int id = doc.get("id") instanceof Number n ? n.intValue() : 0;
         String name = doc.getString("name") != null ? doc.getString("name") : "";

@@ -1,12 +1,7 @@
-// =============================================================
-//  RUTAS: aquí se USA la conexión (CRUD completo)
-//  C = Create (POST)  R = Read (GET)  U = Update (PUT)  D = Delete (DELETE)
-// =============================================================
 const express = require("express");
 const Customer = require("../models/customer");
 const router = express.Router();
 
-// READ: todos los clientes
 router.get("/customers", async (req, res) => {
   try {
     const customers = await Customer.find();
@@ -16,8 +11,6 @@ router.get("/customers", async (req, res) => {
   }
 });
 
-// Estadísticas (como en el taller ws28)
-// Va ANTES de "/customers/:id"; si no, Express tomaría "stats" como un id.
 router.get("/customers/stats", async (req, res) => {
   try {
     const customers = await Customer.find();
@@ -45,7 +38,6 @@ router.get("/customers/stats", async (req, res) => {
   }
 });
 
-// READ: un cliente por id
 router.get("/customers/:id", async (req, res) => {
   try {
     const customer = await Customer.findOne({ id: Number(req.params.id) });
@@ -56,7 +48,6 @@ router.get("/customers/:id", async (req, res) => {
   }
 });
 
-// CREATE: crear un cliente
 router.post("/customers", async (req, res) => {
   try {
     const customer = new Customer(req.body);
@@ -67,7 +58,6 @@ router.post("/customers", async (req, res) => {
   }
 });
 
-// UPDATE: modificar un cliente por id
 router.put("/customers/:id", async (req, res) => {
   try {
     const updated = await Customer.findOneAndUpdate(
@@ -82,7 +72,6 @@ router.put("/customers/:id", async (req, res) => {
   }
 });
 
-// DELETE: eliminar un cliente por id
 router.delete("/customers/:id", async (req, res) => {
   try {
     const deleted = await Customer.findOneAndDelete({ id: Number(req.params.id) });

@@ -15,13 +15,11 @@
     </properties>
 
     <dependencies>
-        <!-- SIN ESTA DEPENDENCIA JAVA NO SABE HABLAR CON MONGODB -->
         <dependency>
             <groupId>org.mongodb</groupId>
             <artifactId>mongodb-driver-sync</artifactId>
             <version>5.2.1</version>
         </dependency>
-        <!-- Para convertir objetos a JSON -->
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>

@@ -1,7 +1,3 @@
-# =============================================================
-#  SERVIDOR (Flask) - Computer Store
-#  Ejecutar:  pip install -r requirements.txt   y luego   python index.py
-# =============================================================
 from flask import Flask
 from routes.customer_routes import customer_bp
 

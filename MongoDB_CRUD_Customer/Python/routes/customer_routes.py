@@ -1,16 +1,11 @@
-# =============================================================
-#  RUTAS: aquí se USA la conexión (CRUD completo)
-# =============================================================
 from flask import Blueprint, jsonify, request
 from models.customer import Customer, customer_collection
 
 customer_bp = Blueprint("customer_bp", __name__)
 
-# {"_id": 0} oculta el ObjectId de Mongo (no se puede convertir a JSON directamente)
 HIDE_ID = {"_id": 0}
 
 
-# READ: todos
 @customer_bp.route("/customers", methods=["GET"])
 def get_customers():
     try:
@@ -19,7 +14,6 @@ def get_customers():
         return jsonify({"message": str(e)}), 500
 
 
-# Estadísticas
 @customer_bp.route("/customers/stats", methods=["GET"])
 def get_customer_stats():
     try:
@@ -46,7 +40,6 @@ def get_customer_stats():
         return jsonify({"message": str(e)}), 500
 
 
-# READ: uno por id
 @customer_bp.route("/customers/<int:id>", methods=["GET"])
 def get_customer(id):
     customer = customer_collection.find_one({"id": id}, HIDE_ID)
@@ -55,7 +48,6 @@ def get_customer(id):
     return jsonify(customer)
 
 
-# CREATE
 @customer_bp.route("/customers", methods=["POST"])
 def create_customer():
     try:
@@ -68,18 +60,16 @@ def create_customer():
         return jsonify({"message": f"Datos inválidos: {e}"}), 400
 
 
-# UPDATE
 @customer_bp.route("/customers/<int:id>", methods=["PUT"])
 def update_customer(id):
     changes = request.get_json() or {}
-    changes.pop("id", None)  # no se permite cambiar el id
+    changes.pop("id", None)
     result = customer_collection.update_one({"id": id}, {"$set": changes})
     if result.matched_count == 0:
         return jsonify({"message": "Cliente no encontrado"}), 404
     return jsonify(customer_collection.find_one({"id": id}, HIDE_ID))
 
 
-# DELETE
 @customer_bp.route("/customers/<int:id>", methods=["DELETE"])
 def delete_customer(id):
     result = customer_collection.delete_one({"id": id})

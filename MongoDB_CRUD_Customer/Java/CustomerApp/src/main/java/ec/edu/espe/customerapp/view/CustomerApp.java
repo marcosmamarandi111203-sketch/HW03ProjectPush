@@ -13,19 +13,10 @@ import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 /**
- * SERVIDOR web con CRUD de clientes.
- * Rutas:
- *   GET    /computerstore/customers
- *   GET    /computerstore/customers/stats
- *   GET    /computerstore/customers/{id}
- *   POST   /computerstore/customers
- *   PUT    /computerstore/customers/{id}
- *   DELETE /computerstore/customers/{id}
  *
  * @author Marcos Mamarandi, @ESPE
  */
 public class CustomerApp {
-
     private static final String BASE = "/computerstore/customers";
     private static final Gson gson = new Gson();
     private static final CustomerController controller = new CustomerController();
@@ -41,7 +32,7 @@ public class CustomerApp {
 
     private static void handle(HttpExchange exchange) throws IOException {
         String method = exchange.getRequestMethod().toUpperCase();
-        // Lo que viene después de /computerstore/customers: "", "/stats" o "/5"
+
         String rest = exchange.getRequestURI().getPath().substring(BASE.length()).replaceAll("/+$", "");
 
         try {
